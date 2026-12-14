@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Spice Garden restaurant website">
+<title>Spice Garden | Restaurant</title>
+
+<style>
+:root {
+  --accent: #c2410c;
+  --dark: #222;
+  --cream: #fffaf5;
+  --muted: #666;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+.container {
+  width: min(1100px, 88%);
+  margin: auto;
+}
+.section {
+  padding: 80px 0;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  box-shadow: 0 2px 10px #0001;
+}
+.navbar {
+  min-height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+.logo span {
+  color: var(--accent);
+}
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+.nav-links a:hover {
+  color: var(--accent);
+}
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(#0009,#0009),
+  url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content {
+  max-width: 750px;
+}
+.eyebrow {
+  color: #f97316;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.hero h1 span {
+  color: #fb923c;
+}
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: var(--accent);
+  color: white;
+  border: 2px solid var(--accent);
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px;
+}
+.btn:hover {
+  background: #9a3412;
+}
+.btn-outline {
+  background: transparent;
+  border-color: white;
+}
+.btn-outline:hover {
+  background: white;
+  color: var(--accent);
+}
+.about {
+  background: var(--cream);
+}
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+.about-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.about-content h2,
+.contact-info h2 {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+.about-content p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-heading h2 {
+  font-size: 38px;
+}
+.section-heading p:last-child {
+  color: var(--muted);
+}
+.category-title {
+  margin: 35px 0 20px;
+  font-size: 24px;
+}
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.food-card {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0001;
+  transition: .2s;
+}
+.food-card:hover {
+  transform: translateY(-5px);
+}
+.food-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+.food-info {
+  padding: 20px;
+}
+.food-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.food-title span {
+  color: var(--accent);
+  font-weight: bold;
+  white-space: nowrap;
+}
+.food-info p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+.food-btn,
+.reservation-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.food-btn:hover,
+.reservation-btn:hover {
+  background: #9a3412;
+}
+.order-summary {
+  margin-top: 25px;
+  padding: 15px;
+  background: var(--cream);
+  color: var(--accent);
+  border-radius: 8px;
+  font-weight: bold;
+}
+.why-us {
+  background: var(--cream);
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.feature-card {
+  background: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px #0001;
+}
+.feature-icon {
+  font-size: 42px;
+}
+.feature-card h3 {
+  margin: 10px 0;
+}
+.feature-card p {
+  color: var(--muted);
+}
+.contact {
+  background: #f8f4ef;
+}
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 45px;
+  align-items: center;
+}
+.contact-details {
+  margin-top: 25px;
+}
+.contact-details p {
+  margin: 12px 0;
+}
+.reservation-form {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #0001;
+}
+.reservation-form h3 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.form-group {
+  margin-bottom: 17px;
+}
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font: inherit;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid #fb923c;
+  border-color: var(--accent);
+}
+.form-message {
+  margin-top: 12px;
+  font-weight: bold;
+}
+.success {
+  color: green;
+}
+.error {
+  color: #b42318;
+}
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 40px 0;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: #fb923c;
+}
+.copyright {
+  color: #ccc;
+  font-size: 14px;
+}
+@media(max-width: 850px) {
+  .menu-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-container,
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+@media(max-width: 620px) {
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px 6%;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .menu-container {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .reservation-form {
+    padding: 22px 17px;
+  }
+  .hero {
+    min-height: 500px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <nav class="navbar container">
+    <a href="#home" class="logo">✿ Spice <span>Garden</span></a>
+    <button class="menu-toggle" aria-label="Open navigation"
+      aria-expanded="false" aria-controls="nav-links">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content container">
+    <p class="eyebrow">WELCOME TO SPICE GARDEN</p>
+    <h1>Delicious Food,<br><span>Happy Moments</span></h1>
+    <p>Experience delicious food made with fresh ingredients,
+    authentic flavors, and lots of love.</p>
+    <a href="#menu" class="btn">View Menu</a>
+    <a href="#contact" class="btn btn-outline">Reserve Table</a>
+  </div>
+</section>
+
+<section class="about section" id="about">
+  <div class="about-container container">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+      alt="Restaurant dining table">
+    </div>
+    <div class="about-content">
+      <p class="eyebrow">ABOUT US</p>
+      <h2>Welcome to Spice Garden</h2>
+      <p>At Spice Garden, we believe great food brings people
+      together. We serve delicious, freshly prepared meals made
+      with quality ingredients and authentic flavors.</p>
+      <p>From comforting main courses to delicious desserts,
+      our goal is to make every visit special and memorable.</p>
+      <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu section" id="menu">
+  <div class="section-heading container">
+    <p class="eyebrow">OUR MENU</p>
+    <h2>Delicious Food For You</h2>
+    <p>Fresh ingredients, great taste and unforgettable flavors.</p>
+  </div>
+
+  <div class="container">
+    <h3 class="category-title">🍕 Main Course</h3>
+    <div class="menu-container">
+
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=85" alt="Margherita pizza">
+        <div class="food-info">
+          <div class="food-title"><h3>Margherita Pizza</h3><span>₹250</span></div>
+          <p>Fresh tomato, mozzarella cheese and basil.</p>
+          <button class="food-btn order-button" data-item="Margherita Pizza">Add to order</button>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85" alt="Veg burger">
+        <div class="food-info">
+          <div class="food-title"><h3>Veg Burger</h3><span>₹180</span></div>
+          <p>Crispy vegetable patty with fresh vegetables.</p>
+          <button class="food-btn order-button" data-item="Veg Burger">Add to order</button>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=85" alt="Creamy pasta">
+        <div class="food-info">
+          <div class="food-title"><h3>White Sauce Pasta</h3><span>₹220</span></div>
+          <p>Creamy pasta prepared with fresh vegetables.</p>
+          <button class="food-btn order-button" data-item="White Sauce Pasta">Add to order</button>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=85" alt="Paneer tikka">
+        <div class="food-info">
+          <div class="food-title"><h3>Paneer Tikka</h3><span>₹240</span></div>
+          <p>Soft paneer marinated with aromatic spices.</p>
+          <button class="food-btn order-button" data-item="Paneer Tikka">Add to order</button>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=800&q=85" alt="Vegetable biryani">
+        <div class="food-info">
+          <div class="food-title"><h3>Veg Biryani</h3><span>₹200</span></div>
+          <p>Fragrant basmati rice cooked with vegetables and spices.</p>
+          <button class="food-btn order-button" data-item="Veg Biryani">Add to order</button>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="category-title">🍰 Desserts</h3>
+    <div class="menu-container">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85" alt="Chocolate cake">
+        <div class="food-info">
+          <div class="food-title"><h3>Chocolate Cake</h3><span>₹150</span></div>
+          <p>Rich and delicious chocolate cake.</p>
+          <button class="food-btn order-button" data-item="Chocolate Cake">Add to order</button>
+        </div>
+      </article>
+    </div>
+
+    <p class="order-summary" id="order-summary" role="status">
+      Your order is empty.
+    </p>
+  </div>
+</section>
+
+<section class="why-us section" id="why-us">
+  <div class="section-heading container">
+    <p class="eyebrow">WHY CHOOSE US</p>
+    <h2>Why Spice Garden?</h2>
+  </div>
+  <div class="features container">
+    <article class="feature-card">
+      <div class="feature-icon">🍽️</div>
+      <h3>Delicious Food</h3>
+      <p>Carefully prepared dishes with amazing flavors.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🥬</div>
+      <h3>Fresh Ingredients</h3>
+      <p>We use fresh and quality ingredients in every dish.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">❤️</div>
+      <h3>Friendly Service</h3>
+      <p>Our team is here to make your experience special.</p>
+    </article>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="contact-container container">
+    <div class="contact-info">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>Reserve Your Table</h2>
+      <p>Planning a lunch, dinner, or special celebration?
+      Send us a reservation request.</p>
+      <div class="contact-details">
+        <p>📍 123 Garden Street, Hyderabad</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ hello@spicegarden.com</p>
+        <p>🕒 Mon - Sun: 11:00 AM - 10:30 PM</p>
+      </div>
+    </div>
+
+    <div class="reservation-form">
+      <h3>Book a Table</h3>
+      <form id="reservation-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Phone number"
+            pattern="[0-9+\-\s]{10,15}" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Reservation Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Reservation Time</label>
+            <input type="time" id="time" min="11:00" max="22:30" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" required>
+            <option value="">Select guests</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6+ Guests</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Special Request</label>
+          <textarea id="message" rows="4" placeholder="Any special requests?"></textarea>
+        </div>
+
+        <button type="submit" class="reservation-btn">
+          Send Reservation Request
+        </button>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h2>🍽️ Spice Garden</h2>
+    <p>Good Food • Happy Moments</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="copyright">© <span id="year"></span> Spice Garden. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Mobile navigation
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  });
+});
+
+// Add items to demo order
+const orderItems = [];
+const orderSummary = document.getElementById("order-summary");
+
+document.querySelectorAll(".order-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.dataset.item;
+    orderItems.push(item);
+    orderSummary.textContent =
+      `Added ${item}. Items in your order: ${orderItems.length} (${orderItems.join(", ")}).`;
+    button.textContent = "Added ✓";
+    setTimeout(() => button.textContent = "Add to order", 1200);
+  });
+});
+
+// Reservation date validation
+const dateInput = document.getElementById("date");
+
+function getLocalDate() {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().split("T")[0];
+}
+dateInput.min = getLocalDate();
+
+// Reservation form demo
+const reservationForm = document.getElementById("reservation-form");
+const formMessage = document.getElementById("form-message");
+
+reservationForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const selectedDate = new Date(dateInput.value + "T00:00:00");
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (selectedDate < today) {
+    formMessage.textContent = "Please choose today or a future date.";
+    formMessage.className = "form-message error";
+    return;
+  }
+
+  const time = document.getElementById("time").value;
+  if (time < "11:00" || time > "22:30") {
+    formMessage.textContent =
+      "Please choose a time between 11:00 AM and 10:30 PM.";
+    formMessage.className = "form-message error";
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  formMessage.textContent =
+    `Thank you, ${name}! Your reservation request has been checked in this demo. The restaurant has not been notified.`;
+  formMessage.className = "form-message success";
+
+  reservationForm.reset();
+  dateInput.min = getLocalDate();
+});
+
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
